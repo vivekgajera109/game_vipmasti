@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global background fix */
+body {
+    @apply bg-[#030b18] text-white;
+}
+
+/* Smooth scrolling for better UX */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Better touch target sizes for mobile */
+@media (max-width: 640px) {
+
+    button,
+    a {
+        min-height: 44px;
+        /* iOS recommended minimum */
+    }
+}
+
+@layer utilities {
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    /* Custom scrollbar for better aesthetics */
+    .custom-scroll::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .custom-scroll::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 10px;
+    }
+
+    .custom-scroll::-webkit-scrollbar-thumb {
+        background: rgba(99, 102, 241, 0.3);
+        /* Indigo */
+        border-radius: 10px;
+    }
+
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+        background: rgba(34, 211, 238, 0.5);
+        /* Cyan */
+    }
+
+    /* Aurora Gradient Primitives */
+    .bg-aurora-primary {
+        background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+    }
+
+    .bg-aurora-secondary {
+        background: linear-gradient(135deg, #ec4899 0%, #6366f1 100%);
+    }
+
+    .text-glow-aurora {
+        text-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+    }
+
+    .border-aurora {
+        border-image: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%) 1;
+    }
+
+    /* Solaris Deep Glassmorphism */
+    .glass-solaris {
+        @apply bg-white/[0.02] backdrop-blur-[80px] border border-white/10;
+        box-shadow:
+            0 50px 100px rgba(0, 0, 0, 0.6),
+            inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    }
+
+    .glass-solaris-light {
+        @apply bg-white/[0.01] backdrop-blur-[40px] border border-white/5;
+        box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.05);
+    }
+
+    /* Responsive text utilities */
+    .text-responsive-xs {
+        font-size: clamp(0.75rem, 2vw, 0.875rem);
+    }
+
+    .text-responsive-sm {
+        font-size: clamp(0.875rem, 2.5vw, 1rem);
+    }
+
+    .text-responsive-base {
+        font-size: clamp(1rem, 3vw, 1.125rem);
+    }
+
+    .text-responsive-lg {
+        font-size: clamp(1.125rem, 3.5vw, 1.5rem);
+    }
+
+    .text-responsive-xl {
+        font-size: clamp(1.25rem, 4vw, 2rem);
+    }
+}
